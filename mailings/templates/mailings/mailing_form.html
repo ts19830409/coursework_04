@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% if object %}Редактировать{% else %}Добавить{% endif %} рассылку</h1>
+<form method="post">{% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Дата и время начала</label>
+        <input type="datetime-local" name="start_time" class="form-control" value="{{ form.start_time.value|date:'Y-m-d\TH:i'|default:'' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Дата и время окончания</label>
+        <input type="datetime-local" name="end_time" class="form-control" value="{{ form.end_time.value|date:'Y-m-d\TH:i'|default:'' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Сообщение</label>
+        <select name="message" class="form-select">
+            {% for msg in form.message.field.queryset %}
+                <option value="{{ msg.pk }}" {% if form.message.value|stringformat:"s" == msg.pk|stringformat:"s" %}selected{% endif %}>{{ msg.subject }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Получатели</label>
+        <select name="recipients" class="form-select" multiple size="5">
+            {% for recipient in form.recipients.field.queryset %}
+                <option value="{{ recipient.pk }}" {% if recipient.pk in form.recipients.value %}selected{% endif %}>{{ recipient.full_name }} ({{ recipient.email }})</option>
+            {% endfor %}
+        </select>
+        <small class="text-muted">Удерживайте Ctrl для выбора нескольких</small>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'mailings:mailing_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

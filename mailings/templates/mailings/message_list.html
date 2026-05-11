@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Сообщения</h1>
+<a href="{% url 'mailings:message_create' %}" class="btn btn-primary mb-3">Добавить</a>
+<table class="table">
+    <tr><th>Тема</th><th>Тело</th><th>Действия</th></tr>
+    {% for object in object_list %}
+    <tr>
+        <td>{{ object.subject }}</td>
+        <td>{{ object.body|truncatechars:50 }}</td>
+        <td>
+            <a href="{% url 'mailings:message_update' object.pk %}" class="btn btn-sm btn-outline-primary">Ред.</a>
+            <a href="{% url 'mailings:message_delete' object.pk %}" class="btn btn-sm btn-outline-danger">Удал.</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
